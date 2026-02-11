@@ -1,0 +1,354 @@
+<!-- ============================================
+    🎬 PROYECTO 1 - DÍA 1
+    Aprendiz: TÚ
+    Waifu: Mochi-chan (versión tímida original)
+    Mascota: Shiba bebé
+   ============================================ -->
+
+<!-- 
+    🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩
+    LÍNEA 1: EL LETRERO MÁGICO
+    🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩
+    
+    Esto NO es una etiqueta.
+    Es un mensaje SECRETO para el navegador.
+    Le dices: "Oye, esto es HTML5, la versión moderna".
+    Sin esto, el navegador se confunde y piensa que es 1998.
+-->
+<!DOCTYPE html>
+
+<!-- 
+    🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩
+    LÍNEA 2: LA CASA COMPLETA
+    🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩
+    
+    <html> es la CASA ENTERA.
+    Todo lo que está DENTRO de esto es la página web.
+    lang="es" = "Esta casa habla español".
+    Si no pones lang, el navegador no sabe idioma y los lectores de pantalla fallan.
+-->
+<html lang="es">
+
+<!-- 
+    🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦
+    LÍNEA 3: EL CEREBRO (NO SE VE)
+    🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦
+    
+    <head> es el CEREBRO de la casa.
+    Aquí van las instrucciones, los estilos, el título de la pestaña.
+    El usuario NO ve esto, pero el navegador SÍ lo necesita.
+-->
+<head>
+    <!-- 
+        <meta>: UNA NOTA PARA EL NAVEGADOR
+        
+        charset="UTF-8": 
+        "Usa el diccionario completo que entiende ñ, tildes, emojis, chino, japonés..."
+        Sin esto, la letra "ñ" se ve como "Ã±". PRUÉBALO.
+    -->
+    <meta charset="UTF-8">
+    
+    <!-- 
+        name="viewport": LA VENTANA
+        content="width=device-width, initial-scale=1.0":
+        
+        width=device-width = "El ancho de la página ES el ancho del dispositivo"
+        initial-scale=1.0 = "No zoom, no encoger, tamaño REAL"
+        
+        Sin esto, en móvil tu página se ve ENANA.
+        Los textos son tan pequeños que la gente tiene que hacer zoom.
+        PÉSIMA EXPERIENCIA.
+    -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- 
+        <title>: EL NOMBRE DE LA PESTAÑA
+        
+        Aparece ARRIBA en el navegador.
+        NO es el título de la página. Es el nombre de la pestaña.
+        También es lo que Google muestra en los resultados de búsqueda.
+        IMPORTANTÍSIMO para posicionamiento.
+    -->
+    <title>✨ Mochi-chan · Mi primera waifu</title>
+    
+    <!-- 
+        🎨 CONECTAMOS EL CSS (LOS PINCELES)
+        
+        rel="stylesheet": "Esto que traigo es una hoja de estilo"
+        href="style.css": "El archivo se llama style.css y está en la misma carpeta"
+        
+        Si no pones esto, tu HTML es solo LADRILLOS SIN PINTURA.
+        Nadie quiere una casa de ladrillos sin pintar.
+    -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<!-- 🟦 FIN DEL CEREBRO -->
+
+<!-- 
+    🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩
+    LÍNEA 4: EL CUERPO (TODO LO QUE SE VE)
+    🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩
+    
+    <body> es el CUERPO de la página.
+    TODO lo que el usuario VE va AQUÍ.
+    Botones, imágenes, textos, waifus, mascotas... TODO.
+-->
+<body>
+    <!-- 
+        ========================================
+        🏠 TARJETA PRINCIPAL
+        ========================================
+        
+        <div>: LA CAJA MÁS IMPORTANTE DEL MUNDO.
+        
+        "div" viene de "division" = DIVISIÓN.
+        No significa NADA. Es una caja de cartón vacía.
+        Pero EN PROGRAMACIÓN, TODO SON CAJAS.
+        
+        class="tarjeta": Le PONGO NOMBRE a esta caja.
+        Así después en CSS puedo decir: 
+        "Oye, la caja que se llama 'tarjeta', píntala de blanco,
+        ponle bordes redondos, hazla más bonita..."
+    -->
+    <div class="tarjeta">
+        
+        <!-- 
+            ========================================
+            🖼️ CABECERA DE LA TARJETA
+            ========================================
+            
+            Otro DIV. Este es para AGRUPAR la foto y los títulos.
+            No tiene significado especial. Solo ordena.
+        -->
+        <div class="tarjeta-header">
+            
+            <!-- 
+                <img>: IMAGEN
+                
+                src="https://i.pravatar.cc/120?img=7": 
+                "La imagen está en esta dirección de internet"
+                
+                Pravatar es una página que da FOTOS DE PERSONAS FALSAS.
+                No violas derechos de autor. Es gratis. Es perfecto.
+                
+                img=7: "Dame la persona número 7"
+                120: "Que la imagen sea de 120x120 píxeles"
+                
+                alt="Mi foto de perfil": 
+                "Si la imagen no carga, ESCRIBE ESTO"
+                También es para lectores de pantalla (ciegos).
+                SIEMPRE pon alt. SIEMPRE.
+                
+                class="foto-perfil": 
+                Esta imagen se llama "foto-perfil" para CSS.
+            -->
+            <img src="https://plus.unsplash.com/premium_photo-1661627681947-4431c8c97659?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="My awesome image" 
+                 alt="Mi foto de perfil" 
+                 class="foto-perfil">
+            
+            <!-- 
+                <h1>: TÍTULO MÁS IMPORTANTE DEL UNIVERSO
+                
+                Solo DEBE haber UNO por página.
+                Es el NOMBRE de tu página.
+                Google lo mira PRIMERO para saber de qué trata.
+                
+                class="nombre": "Me llamo 'nombre' en CSS"
+            -->
+            <h1 class="nombre">Jesús Rozales</h1>
+            
+            <!-- 
+                <p>: PÁRRAFO
+                
+                Texto normal. Sin importancia especial.
+                Solo un bloque de texto.
+                
+                class="cargo": "Soy el cargo de esta persona"
+            -->
+            <p class="cargo">✨ Aprendiz de Emperador</p>
+            
+        </div> <!-- FIN header -->
+        
+        <!-- 
+            ========================================
+            📝 CUERPO DE LA TARJETA
+            ========================================
+        -->
+        <div class="tarjeta-body">
+            
+            <!-- 
+                <h2>: TÍTULO SECUNDARIO
+                
+                Menos importante que h1.
+                Puedes tener VARIOS h2 en una página.
+                Google los lee también, pero con menos prioridad.
+            -->
+            <h2 class="subtitulo">🧑 Sobre mí</h2>
+            
+            <!-- 
+                <p>: OTRO PÁRRAFO
+                
+                <strong>: NEGRITA CON SIGNIFICADO
+                No es solo "letra más gruesa".
+                Es "ESTO ES IMPORTANTE".
+                Los lectores de pantalla lo NOTAN.
+            -->
+            <p class="descripcion">
+                Hola, soy Jesús y estoy aprendiendo HTML y CSS 
+                desde <strong>cero absoluto</strong>. 
+                
+                <!-- 
+                    <span>: CAJA EN LÍNEA
+                    
+                    Diferencias con DIV:
+                    - <div> rompe la línea. Hace un bloque.
+                    - <span> NO rompe la línea. Flota dentro del texto.
+                    
+                    Útil para dar estilo a UNA PALABRA sin cortar el párrafo.
+                    
+                    class="destacado": "Esta palabra es especial"
+                -->
+                Mi objetivo es crear páginas web que <span class="destacado">vuelen la cabeza</span>.
+            </p>
+            
+            <!-- 
+                ========================================
+                🛠️ SECCIÓN DE HERRAMIENTAS
+                ========================================
+                
+                OTRO DIV. Porque necesitamos agrupar TODO el bloque.
+            -->
+            <div class="herramientas">
+                
+                <!-- 
+                    <h3>: TÍTULO TERCIARIO
+                    
+                    Menos importante que h2.
+                    Se usa para sub-sub-secciones.
+                -->
+                <h3 class="herramientas-titulo">🛠️ Mis herramientas</h3>
+                
+                <!-- 
+                    <ul>: LISTA NO ORDENADA (Unordered List)
+                    
+                    Crea una lista con PUNTOS (viñetas).
+                    
+                    <li>: ITEM DE LISTA (List Item)
+                    Cada elemento de la lista va DENTRO de un <li>.
+                -->
+                <ul class="lista-herramientas">
+                    <li>HTML5</li>
+                    <li>CSS3</li>
+                    <li>JavaScript (pronto)</li>
+                    <li>Flexbox</li>
+                    <li>Grid</li>
+                    <li>Waifus</li>
+                </ul>
+            </div>
+        </div> <!-- FIN body -->
+        
+        <!-- 
+            ========================================
+            🔘 PIE DE LA TARJETA
+            ========================================
+        -->
+        <div class="tarjeta-footer">
+            
+            <!-- 
+                <button>: BOTÓN
+                
+                Es un botón INTERACTIVO.
+                Por ahora no hace nada (sin JavaScript).
+                Pero se VE como botón.
+                
+                id="btn-modo": 
+                IDENTIFICADOR ÚNICO.
+                DIFERENCIA ENTRE ID Y CLASS:
+                
+                - class: MUCHOS elementos pueden tenerla. 
+                  ".boton" → 20 botones pueden ser "boton".
+                
+                - id: SOLO UNO en toda la página.
+                  "#btn-modo" → SOLO este botón se llama así.
+                
+                Es como el DNI vs "persona".
+                Muchas personas, solo un DNI.
+            -->
+            <button id="btn-modo" class="boton-modo">🌙</button>
+            
+            <!-- 
+                OTRO BOTÓN. Este sí tiene class, no id.
+                Puede haber VARIOS botones "boton-secundario".
+            -->
+            <button class="boton-secundario">💬 Contactar</button>
+        </div> <!-- FIN footer -->
+        
+    </div> <!-- FIN tarjeta -->
+    
+    <!-- 
+        ========================================
+        👧 MOCHI-CHAN - PRIMERA WAIFU FLOTANTE
+        ========================================
+        
+        ESTO ES LO MÁS IMPORTANTE DE ESTE PROYECTO.
+        
+        Mochi-chan NO está dentro de la tarjeta.
+        Está FUERA, en el body, para poder FLOTAR LIBREMENTE.
+        
+        position: absolute; (lo verás en CSS)
+        La saca del flujo normal y la pone en cualquir lugar.
+    -->
+    <div class="mochi-container" id="mochi">
+        <!-- 
+            LA CARITA DE MOCHI-CHAN
+            Usamos emojis porque es el DÍA 1.
+            Más adelante la dibujaremos en CSS.
+        -->
+        <div class="mochi-cara" id="cara-mochi">
+            (◕‿◕)
+        </div>
+        
+        <!-- 
+            EL GLOBITO DE TEXTO
+            Lo que dice Mochi-chan.
+        -->
+        <div class="mochi-globo" id="globo-mochi">
+            <p id="texto-mochi">
+                ¡Hola! Soy Mochi-chan 💕
+                Tu primera waifu.
+                Voy a acompañarte en este viaje...
+            </p>
+        </div>
+    </div>
+    
+    <!-- 
+        🐶 SHIBA BEBÉ - MASCOTA TIERNA
+        
+        Otra waifu? No. Es Shiba bebé.
+        Flota al otro lado para hacer compañía.
+    -->
+    <div class="shiba-container">
+        <div class="shiba-cara">
+            (ᴖωᴖ)
+        </div>
+        <div class="shiba-globo">
+            <p>¡Guau! 🐾</p>
+        </div>
+    </div>
+    
+     
+        <!-- ⚡ JAVASCRIPT - LA ELECTRICIDAD
+        
+        Por ahora, SOLO para el modo oscuro.
+        Una función MUY simple.
+        
+        El script SIEMPRE va ANTES de cerrar /body
+        ¿Por qué? Porque el navegador lee de ARRIBA a ABAJO.
+        Si pones JavaScript ARRIBA, intentará buscar botones que AÚN NO EXISTEN. -->
+    
+    <script src="script.js"></script>
+</body>
+<!-- 🟩 FIN DEL CUERPO -->
+
+</html>
+<!-- 🏠 FIN DE LA CASA -->
