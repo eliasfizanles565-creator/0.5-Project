@@ -1,80 +1,81 @@
-/* ============================================
-    🎨 PROYECTO 1 - style.css
-    Aprendiz: TÚ
-    Waifu: Mochi-chan
-    Mascota: Shiba bebé
-   ============================================ */
+/* ============================================ */
+/* ============ PROYECTO 1 - ÉPICO =========== */
+/* ============ CSS EXPLICADO LÍNEA POR LÍNEA = */
+/* ============ CON COMANDOS SECRETOS ========= */
+/* ============================================ */
 
-/* --------------------------------------------
-   🟪 PASO 0: LIMPIAR LA PIZARRA (RESET)
-   --------------------------------------------
-   El navegador pone MÁRGENES y RELLENOS feos por defecto.
-   Es como comprar una casa y que las paredes ya estén pintadas de verde feo.
-   Nosotros queremos empezar DESDE CERO.
-   
-   El selector * significa "TODO".
-   TODOS los elementos de la página.
+/* -------------------------------------------- */
+/* ----- 1. RESET - LIMPIAR LA PIZARRA ------- */
+/* -------------------------------------------- */
+
+/* 
+   El selector * significa "TODOS LOS ELEMENTOS".
+   TODAS las cajas de la página.
+   Esto es como comprar una casa y decir: "Arranquen todo el papel tapiz, 
+   limpien las paredes, quiero empezar DESDE CERO".
 */
 * {
-    /* margin: espacio FUERA de la caja */
+    /* margin = espacio FUERA de la caja.
+       Los navegadores ponen márgenes feos por defecto.
+       Los BORRAMOS. */
     margin: 0;
     
-    /* padding: espacio DENTRO de la caja */
+    /* padding = espacio DENTRO de la caja.
+       También los borramos. */
     padding: 0;
     
     /* 
-        box-sizing: border-box; = LA LÍNEA MÁS IMPORTANTE DEL CSS
+        box-sizing: border-box; = LA LÍNEA MÁS IMPORTANTE DEL CSS.
         
-        Normalmente: 
+        Normalmente:
         width: 100px + padding: 20px = LA CAJA MIDE 140px.
-        ¡Estalla! El contenido se sale, los layouts se rompen.
+        ¡El contenido se sale, los layouts se rompen, TODO explota!
         
-        border-box: 
+        border-box:
         width: 100px + padding: 20px = LA CAJA SIGUE MIDIENDO 100px.
         El padding se COME el espacio interior.
-        EL CONTENIDO SE ENCOGE, LA CAJA NO CRE CE.
+        EL CONTENIDO SE ENCOGE, LA CAJA NO CRECE.
         
-        PONLO SIEMPRE. SIEMPRE.
+        PONLO SIEMPRE. SIEMPRE. SIEMPRE.
+        ES COMO PONERLE FRENOS A UN AUTO.
     */
     box-sizing: border-box;
 }
 
-/* --------------------------------------------
-   🟪 PASO 1: EL CUERPO (FONDO DEGRADADO)
-   --------------------------------------------
-   body: el lienzo donde pintamos todo.
-*/
+/* -------------------------------------------- */
+/* ----- 2. BODY - EL LIENZO --------------- */
+/* -------------------------------------------- */
+
 body {
     /* 
-        font-family: la TIPOGRAFÍA.
-        'Segoe UI' → Si estás en Windows.
-        Tahoma, Geneva → Alternativas.
-        sans-serif → Si no hay ninguna, usa cualquier letra de palo.
+        font-family = TIPOGRAFÍA.
+        'Segoe UI' = letra de Windows.
+        Tahoma, Geneva = alternativas.
+        sans-serif = "sin serif" (sin adornos) - plan Z.
         
         Es una CADENA DE FALLOS. Siempre tienes un PLAN B.
     */
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     
     /* 
-        background: FONDO.
-        linear-gradient: DEGRADADO.
-        135deg: Diagonal (esquina inferior izquierda a superior derecha).
-        #667eea: Morado claro.
-        #764ba2: Morado oscuro.
-        0% y 100%: Dónde empieza y termina cada color.
+        background = FONDO.
+        linear-gradient = DEGRADADO.
+        135deg = Diagonal (esquina inferior izquierda a superior derecha).
+        #667eea = morado claro.
+        #764ba2 = morado oscuro.
         
-        Es como un atardecer digital 💜
+        Es como un ATARDECER DIGITAL. 🌆
     */
     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     
     /* 
-        min-height: ALTURA MÍNIMA.
-        100vh: 100% del alto de la pantalla.
+        min-height = ALTURA MÍNIMA.
+        100vh = 100% del alto de la pantalla.
         vh = viewport height = altura de la ventana.
         
         ¿Por qué min-height y no height?
         Porque si el contenido es MÁS ALTO que la pantalla,
-        height: 100vh lo corta. min-height lo DEJA CRECER.
+        height: 100vh lo CORTA. min-height lo DEJA CRECER.
     */
     min-height: 100vh;
     
@@ -96,51 +97,61 @@ body {
     /* 
         padding: 20px; = ESPACIO DENTRO del body.
         Para que la tarjeta NO toque los bordes en móvil.
+        La tarjeta necesita RESPIRAR.
     */
     padding: 20px;
+    
+    /* 
+        transition: CUANDO CAMBIE EL FONDO, QUE SEA SUAVE.
+        background 0.5s ease = 0.5 segundos, suave.
+        Esto es para el MODO OSCURO y el MODO IMPERIO.
+    */
+    transition: background 0.5s ease;
 }
 
-/* --------------------------------------------
-   🟪 PASO 2: LA TARJETA
-   --------------------------------------------
-   .tarjeta → Busca TODOS los elementos con class="tarjeta".
-   El punto (.) es para CLASES.
-*/
+/* -------------------------------------------- */
+/* ----- 3. TARJETA - LA CAJA PRINCIPAL ----- */
+/* -------------------------------------------- */
+
 .tarjeta {
     /* 
-        max-width: ANCHO MÁXIMO.
-        La tarjeta NUNCA será más ancha de 400px.
-        En pantallas grandes, 400px. En móviles, se achica.
+        max-width = ANCHO MÁXIMO.
+        La tarjeta NUNCA será más ancha de 450px.
+        En pantallas grandes, 450px. En móviles, se achica.
     */
-    max-width: 400px;
+    max-width: 450px;
     
     /* 
         width: 100%; = ANCHO COMPLETO de su contenedor.
-        Pero como tiene max-width: 400px,
-        si el padre es más grande, se queda en 400px.
+        Pero como tiene max-width: 450px,
+        si el padre es más grande, se queda en 450px.
         si el padre es más pequeño, se reduce al 100%.
     */
     width: 100%;
     
-    /* Fondo blanco con 95% de opacidad */
+    /* 
+        background: rgba(255,255,255,0.95);
+        Fondo blanco con 95% de opacidad.
+        Es ligeramente TRANSPARENTE. Se ve el fondo detrás.
+    */
     background: rgba(255, 255, 255, 0.95);
     
     /* 
-        border-radius: BORDES REDONDEADOS.
+        border-radius = BORDES REDONDEADOS.
         24px = 24 píxeles de radio.
         Número más grande = MÁS REDONDEADO.
-        50% = CIRCULAR (solo si width y height son iguales).
+        50% = CÍRCULO PERFECTO (solo si width = height).
     */
     border-radius: 24px;
     
     /* 
-        box-shadow: SOMBRA.
-        0 = desplazamiento horizontal (0 = no se mueve).
+        box-shadow = SOMBRA.
+        0 = desplazamiento horizontal.
         20px = desplazamiento vertical (hacia ABAJO).
-        40px = desenfoque (blur). Más grande = más difuminado.
+        40px = desenfoque (blur).
         rgba(0,0,0,0.1) = negro con 10% de opacidad.
         
-        La tarjeta PARECE que flota sobre el fondo.
+        La tarjeta PARECE que FLOTA sobre el fondo.
     */
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
     
@@ -155,8 +166,8 @@ body {
     overflow: hidden;
     
     /* 
-        transition: CAMBIO SUAVE.
-        transform: cuando se mueve, rota, escala...
+        transition = CAMBIO SUAVE.
+        transform: cuando se mueve, escala, rota...
         0.3s: durante 0.3 segundos.
         ease: acelera y desacelera suavemente.
         
@@ -166,17 +177,18 @@ body {
 }
 
 /* 
-    .tarjeta:hover → CUANDO EL MOUSE ESTÁ ENCIMA.
+    .tarjeta:hover = CUANDO EL MOUSE ESTÁ ENCIMA.
     No hay espacio entre .tarjeta y :hover.
     Es una SOLA cosa: "tarjeta cuando está siendo hovereada".
 */
 .tarjeta:hover {
     /* 
         translateY(-8px): mover 8px hacia ARRIBA.
-        Números negativos = arriba.
-        Números positivos = abajo.
+        Números negativos = ARRIBA.
+        Números positivos = ABAJO.
         
         La tarjeta "flota" cuando pasas el mouse.
+        Como si RESPIRARA.
     */
     transform: translateY(-8px);
     
@@ -184,24 +196,25 @@ body {
     box-shadow: 0 30px 60px rgba(0, 0, 0, 0.15);
 }
 
-/* --------------------------------------------
-   🟪 PASO 3: CABECERA DE LA TARJETA
-   --------------------------------------------
-*/
+/* -------------------------------------------- */
+/* ----- 4. HEADER DE LA TARJETA ------------ */
+/* -------------------------------------------- */
+
 .tarjeta-header {
     /* 
         padding: 40px 30px 20px 30px;
         SUPERIOR 40px, DERECHO 30px, INFERIOR 20px, IZQUIERDO 30px.
         
         Reloj: 12, 3, 6, 9.
+        ARRIBA, DERECHA, ABAJO, IZQUIERDA.
     */
     padding: 40px 30px 20px 30px;
     
-    /* Texto centrado */
+    /* text-align: center = TEXTO CENTRADO */
     text-align: center;
     
     /* 
-        border-bottom: BORDE INFERIOR.
+        border-bottom = BORDE INFERIOR.
         1px = grosor.
         solid = línea continua.
         #edf2f7 = gris muy clarito.
@@ -212,12 +225,12 @@ body {
 }
 
 /* 
-    .foto-perfil → LA IMAGEN DE PERFIL
+    .foto-perfil = LA IMAGEN DE MOCHI-CHAN
 */
 .foto-perfil {
     /* Ancho y alto FIJOS */
-    width: 100px;
-    height: 100px;
+    width: 120px;
+    height: 120px;
     
     /* 
         border-radius: 50%; = CIRCULAR.
@@ -244,9 +257,6 @@ body {
     margin-bottom: 15px;
 }
 
-/* 
-    .nombre → EL TÍTULO PRINCIPAL
-*/
 .nombre {
     font-size: 28px;
     font-weight: 700; /* 700 = negrita, 400 = normal */
@@ -254,19 +264,16 @@ body {
     margin-bottom: 5px;
 }
 
-/* 
-    .cargo → EL SUBTÍTULO
-*/
 .cargo {
     font-size: 16px;
     color: #4a5568; /* Gris oscuro */
     font-weight: 400;
 }
 
-/* --------------------------------------------
-   🟪 PASO 4: CUERPO DE LA TARJETA
-   --------------------------------------------
-*/
+/* -------------------------------------------- */
+/* ----- 5. CUERPO DE LA TARJETA ------------ */
+/* -------------------------------------------- */
+
 .tarjeta-body {
     padding: 30px;
 }
@@ -286,29 +293,30 @@ body {
 }
 
 /* 
-    .destacado → LA PALABRA ESPECIAL
+    .destacado = LA PALABRA ESPECIAL
 */
 .destacado {
     /* Degradado de amarillo a naranja */
     background: linear-gradient(120deg, #fbbf24, #f59e0b);
-    color: black; /* Texto negro sobre fondo amarillo */
-    padding: 2px 8px; /* 2px arriba/abajo, 8px izquierda/derecha */
-    border-radius: 20px; /* Muy redondeado, como etiqueta */
+    color: black;
+    padding: 2px 8px;
+    border-radius: 20px;
     font-weight: 600;
     
     /* 
         display: inline-block; = HÍBRIDO.
-        Como inline: no rompe la línea.
-        Como block: respeta padding y margin VERTICAL.
         
-        Sin esto, el padding vertical NO FUNCIONA.
+        inline: no rompe la línea.
+        block: respeta padding y margin VERTICAL.
+        
         Los elementos inline IGNORAN el padding vertical.
+        Sin inline-block, el padding de arriba/abajo NO FUNCIONA.
     */
     display: inline-block;
 }
 
 /* 
-    .herramientas → CONTENEDOR DE LA LISTA
+    .herramientas = TUS SKILLS
 */
 .herramientas {
     background: #f7fafc;
@@ -324,7 +332,7 @@ body {
 }
 
 /* 
-    .lista-herramientas → LA LISTA EN SÍ
+    .lista-herramientas = LA LISTA DE SKILLS
 */
 .lista-herramientas {
     /* 
@@ -350,7 +358,7 @@ body {
 }
 
 /* 
-    .lista-herramientas li → LOS ITEMS DE LA LISTA
+    .lista-herramientas li = LOS ITEMS DE LA LISTA
     Busca TODOS los <li> que estén DENTRO de .lista-herramientas.
 */
 .lista-herramientas li {
@@ -364,7 +372,7 @@ body {
 }
 
 /* 
-    Cuando pasas el mouse sobre CADA habilidad
+    .lista-herramientas li:hover = CUANDO PASAS EL MOUSE
 */
 .lista-herramientas li:hover {
     background: #667eea;
@@ -372,10 +380,10 @@ body {
     transform: translateY(-2px); /* Flota un poquito */
 }
 
-/* --------------------------------------------
-   🟪 PASO 5: PIE DE LA TARJETA
-   --------------------------------------------
-*/
+/* -------------------------------------------- */
+/* ----- 6. FOOTER DE LA TARJETA ------------ */
+/* -------------------------------------------- */
+
 .tarjeta-footer {
     padding: 30px;
     background: #f8fafc;
@@ -388,76 +396,68 @@ body {
 }
 
 /* 
-    #btn-modo → BUSCA POR ID (con #)
-    Solo UNO en toda la página.
+    #btnModo = BUSCA POR ID (con #)
+    Solo UNO en toda la página. Como el DNI.
 */
-#btn-modo {
+#btnModo {
     background: #1a202c;
     color: #fbbf24; /* Amarillo */
     border: none;
     padding: 12px 24px;
     border-radius: 30px;
-    font-size: 20px;
+    font-size: 16px;
+    font-weight: 600;
     cursor: pointer; /* La manita */
     transition: all 0.3s ease;
 }
 
-#btn-modo:hover {
+#btnModo:hover {
     background: #2d3748;
-    transform: scale(1.1); /* Crece un 10% */
+    transform: scale(1.05);
 }
 
-.boton-secundario {
+.boton-contacto {
     background: transparent;
     color: #4a5568;
     border: 2px solid #e2e8f0;
     padding: 12px 24px;
     border-radius: 30px;
     font-size: 16px;
+    font-weight: 600;
     cursor: pointer;
     transition: all 0.3s ease;
 }
 
-.boton-secundario:hover {
+.boton-contacto:hover {
     background: #667eea;
     color: white;
     border-color: #667eea;
 }
 
-/* --------------------------------------------
-   👧 PASO 6: MOCHI-CHAN - WAIFU FLOTANTE
-   --------------------------------------------
-   ESTO ES LO QUE TE GUSTA. LA MAGIA.
+/* -------------------------------------------- */
+/* ----- 7. MOCHI-CHAN FLOTANTE ------------- */
+/* -------------------------------------------- */
+
+/* 
+    position: fixed; = FIJO EN LA PANTALLA.
+    Aunque hagas scroll, Mochi-chan NO SE MUEVE.
+    Siempre está en la esquina.
+    Siempre te acompaña.
 */
 .mochi-container {
-    /* 
-        position: fixed; = FIJO EN LA PANTALLA.
-        Aunque hagas scroll, Mochi-chan NO SE MUEVE.
-        Siempre está en la esquina.
-    */
     position: fixed;
-    
-    /* Pegada a la esquina INFERIOR DERECHA */
     bottom: 30px;
     right: 30px;
     
     /* 
-        z-index: 1000; = CAPAS.
+        z-index = CAPAS.
         Quién está DELANTE de quién.
         Número más grande = más encima.
         
         Mochi-chan ESTÁ SOBRE TODO.
+        Por encima de tarjetas, menús, TODO.
     */
     z-index: 1000;
-    
-    /* 
-        animation: flotar 3s infinite alternate;
-        nombre: flotar
-        duración: 3 segundos
-        repetición: infinita
-        dirección: alternate (va y viene)
-    */
-    animation: flotar 3s ease-in-out infinite alternate;
     
     /* Centrar el contenido */
     display: flex;
@@ -465,42 +465,54 @@ body {
     align-items: center;
 }
 
-/* 
-    @keyframes flotar → DEFINIMOS LA ANIMACIÓN
-    Es como DIBUJAR el movimiento.
-*/
-@keyframes flotar {
+.mochi-flotante {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    border: 3px solid white;
+    
     /* 
-        0%: al inicio
-        100%: al final
-        alternate hace que vaya de 0% → 100% → 0% → 100%...
+        box-shadow: SOMBRA ROSA.
+        rgba(255, 105, 180, 0.3) = rosa con 30% opacidad.
     */
-    0% {
-        transform: translateY(0px); /* Posición original */
-    }
-    100% {
-        transform: translateY(-15px); /* 15px hacia arriba */
-    }
-}
-
-.mochi-cara {
-    font-size: 80px; /* ¡Grande! */
-    line-height: 1;
-    filter: drop-shadow(0 10px 15px rgba(255, 105, 180, 0.3));
+    box-shadow: 0 10px 25px rgba(255, 105, 180, 0.3);
+    
     /* 
-        drop-shadow: sombra que respeta la forma.
-        No es un cuadrado, es la forma del emoji.
+        animation: flotar 3s infinite alternate;
+        
+        nombre: flotar
+        duración: 3 segundos
+        repetición: infinita
+        dirección: alternate (va y viene)
+        
+        Mochi-chan flota como si estuviera BAJO EL AGUA.
     */
+    animation: flotar 3s ease-in-out infinite alternate;
+    
     transition: all 0.2s ease;
     cursor: pointer;
 }
 
+.mochi-flotante:hover {
+    transform: scale(1.1);
+    box-shadow: 0 15px 35px rgba(255, 105, 180, 0.6);
+}
+
 /* 
-    Cuando pasas el mouse sobre Mochi-chan
+    @keyframes flotar = DEFINIMOS LA ANIMACIÓN.
+    Es como DIBUJAR el movimiento.
+    
+    0% = al inicio
+    100% = al final
+    alternate = va de 0% → 100% → 0% → 100%...
 */
-.mochi-cara:hover {
-    transform: scale(1.1); /* Crece */
-    filter: drop-shadow(0 15px 25px rgba(255, 105, 180, 0.5));
+@keyframes flotar {
+    0% {
+        transform: translateY(0px);
+    }
+    100% {
+        transform: translateY(-15px);
+    }
 }
 
 .mochi-globo {
@@ -510,26 +522,30 @@ body {
     max-width: 250px;
     
     /* 
-        position: relative; = REFERENCIA
+        position: relative; = REFERENCIA.
         Para que el triangulito (::before) se posicione respecto a ESTO.
+        El hijo absolute busca al padre relative.
     */
     position: relative;
     
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
     border: 2px solid #ffb6c1; /* Rosa clarito */
-    
     margin-top: 10px;
 }
 
 /* 
-    ::before → PSEUDO-ELEMENTO
+    ::before = PSEUDO-ELEMENTO.
     Crea algo "antes" del contenido.
+    No está en el HTML. Nace en el CSS.
+    
     Aquí hacemos la COLITA del globo de diálogo.
+    El triángulo que apunta a Mochi-chan.
 */
 .mochi-globo::before {
     /* 
         content: SIEMPRE necesario en ::before y ::after.
         Aunque sea vacío ('').
+        Si no pones content, NO APARECE.
     */
     content: '';
     
@@ -538,12 +554,13 @@ body {
         Se pega a la posición que le digas.
     */
     position: absolute;
-    top: -15px; /* 15px hacia ARRIBA (fuera del globo) */
-    left: 50%; /* Mitad del ancho del padre */
-    transform: translateX(-50%); /* Centrado perfecto */
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
     
     /* 
         border: HACEMOS UN TRIÁNGULO CON BORDES.
+        
         border-width: 0 15px 15px 15px;
         - Superior: 0 (nada)
         - Derecho: 15px
@@ -557,51 +574,56 @@ body {
         - Izquierdo: transparente
         
         ¡ASÍ SE HACEN TRIÁNGULOS EN CSS!
+        No es magia. Es GEOMETRÍA.
     */
     border-width: 0 15px 15px 15px;
     border-style: solid;
     border-color: transparent transparent white transparent;
 }
 
-#texto-mochi {
+#mochiTexto {
     color: #4a5568;
     font-size: 15px;
     line-height: 1.5;
     margin: 0;
 }
 
-/* --------------------------------------------
-   🐶 PASO 7: SHIBA BEBÉ - MASCOTA
-   --------------------------------------------
-   El mismo principio, pero al otro lado.
-*/
+/* -------------------------------------------- */
+/* ----- 8. SHIBA BEBÉ FLOTANTE ------------ */
+/* -------------------------------------------- */
+
 .shiba-container {
     position: fixed;
     bottom: 30px;
-    left: 30px; /* Izquierda en lugar de derecha */
+    left: 30px; /* IZQUIERDA en lugar de derecha */
     z-index: 1000;
-    animation: flotar 4s ease-in-out infinite alternate;
-    /* Más lento que Mochi (4s vs 3s) */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
-.shiba-cara {
-    font-size: 60px;
-    filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.1));
+.shiba-flotante {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    border: 3px solid #ffd700; /* Dorado */
+    box-shadow: 0 10px 25px rgba(255, 215, 0, 0.3);
+    animation: flotar 4s ease-in-out infinite alternate; /* Más lento */
     transition: all 0.2s ease;
     cursor: pointer;
 }
 
-.shiba-cara:hover {
+.shiba-flotante:hover {
     transform: scale(1.1) rotate(5deg);
 }
 
 .shiba-globo {
-    background: #fff9e6; /* Beige clarito */
+    background: #fff9e6;
     border-radius: 20px;
     padding: 10px 15px;
     max-width: 150px;
     position: relative;
-    border: 2px solid #ffd700; /* Dorado */
+    border: 2px solid #ffd700;
     margin-top: 10px;
 }
 
@@ -616,57 +638,20 @@ body {
     border-color: transparent transparent #fff9e6 transparent;
 }
 
-/* --------------------------------------------
-   📱 PASO 8: RESPONSIVE (MÓVILES)
-   --------------------------------------------
-   @media = CONSULTA DE MEDIOS.
-   "Si el ancho de la pantalla es 600px o MENOS..."
-   TODO lo que está dentro SOLO se aplica en móviles.
-*/
-@media (max-width: 600px) {
-    .tarjeta-header {
-        padding: 30px 20px 15px 20px;
-    }
-    
-    .foto-perfil {
-        width: 80px;
-        height: 80px;
-    }
-    
-    .nombre {
-        font-size: 24px;
-    }
-    
-    .cargo {
-        font-size: 14px;
-    }
-    
-    .tarjeta-body {
-        padding: 20px;
-    }
-    
-    .mochi-cara {
-        font-size: 60px; /* Más pequeña en móvil */
-    }
-    
-    .shiba-cara {
-        font-size: 45px;
-    }
-    
-    .mochi-globo {
-        max-width: 200px;
-    }
-    
-    .shiba-globo {
-        max-width: 120px;
-    }
+#shibaTexto {
+    color: #4a5568;
+    font-size: 14px;
+    line-height: 1.4;
+    margin: 0;
 }
 
-/* --------------------------------------------
-   🌙 PASO 9: MODO OSCURO
-   --------------------------------------------
-   Esta clase se AÑADE al body cuando el botón detecta click.
-   body class="modo-oscuro" → TODO esto se activa.
+/* -------------------------------------------- */
+/* ----- 9. MODO OSCURO --------------------- */
+/* -------------------------------------------- */
+
+/* 
+    body.modo-oscuro = CUANDO EL BODY TENGA LA CLASE 'modo-oscuro'.
+    Esto se ACTIVA con JavaScript cuando haces click en el botón.
 */
 body.modo-oscuro {
     background: linear-gradient(135deg, #1a1a2e, #16213e);
@@ -674,7 +659,6 @@ body.modo-oscuro {
 
 body.modo-oscuro .tarjeta {
     background: rgba(10, 10, 20, 0.95);
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
 }
 
 body.modo-oscuro .nombre,
@@ -701,7 +685,224 @@ body.modo-oscuro .tarjeta-footer {
     background: #1a1a2a;
 }
 
-body.modo-oscuro .boton-secundario {
+body.modo-oscuro .boton-contacto {
     color: #cbd5e0;
     border-color: #4a5568;
 }
+
+body.modo-oscuro .mochi-globo {
+    background: #1e1e2e;
+    border-color: #ff69b4;
+}
+
+body.modo-oscuro #mochiTexto {
+    color: #f7fafc;
+}
+
+body.modo-oscuro .mochi-globo::before {
+    border-color: transparent transparent #1e1e2e transparent;
+}
+
+body.modo-oscuro .shiba-globo {
+    background: #2d2d44;
+    border-color: #ffd700;
+}
+
+body.modo-oscuro #shibaTexto {
+    color: #f7fafc;
+}
+
+body.modo-oscuro .shiba-globo::before {
+    border-color: transparent transparent #2d2d44 transparent;
+}
+
+/* -------------------------------------------- */
+/* ----- 10. COMANDOS SECRETOS - MODO DIOS --- */
+/* -------------------------------------------- */
+
+/* 
+    🎮🎮🎮🎮🎮🎮🎮🎮🎮🎮🎮🎮🎮🎮🎮🎮🎮🎮🎮🎮🎮
+    ESTO ES LO QUE PEDISTE: LOS PUTOS COMANDOS SECRETOS
+    🎮🎮🎮🎮🎮🎮🎮🎮🎮🎮🎮🎮🎮🎮🎮🎮🎮🎮🎮🎮🎮
+*/
+
+/* ---------- INPUT SECRETO (aparece con 5 clicks) ---------- */
+.input-secreto {
+    width: 220px;
+    padding: 12px 20px;
+    margin-top: 15px;
+    border: 3px solid #ff69b4;
+    border-radius: 50px;
+    background: white;
+    font-size: 14px;
+    text-align: center;
+    outline: none;
+    box-shadow: 0 0 20px rgba(255, 105, 180, 0.5);
+    animation: brillo-secreto 2s infinite alternate;
+}
+
+.input-secreto:focus {
+    border-color: #8b5cf6;
+    box-shadow: 0 0 30px rgba(139, 92, 246, 0.8);
+}
+
+@keyframes brillo-secreto {
+    0% { box-shadow: 0 0 10px rgba(255, 105, 180, 0.5); }
+    100% { box-shadow: 0 0 30px rgba(255, 105, 180, 0.8); }
+}
+
+/* ---------- MENSAJE SECRETO (respuesta al comando) ---------- */
+.mensaje-secreto {
+    width: 260px;
+    padding: 20px;
+    margin-top: 15px;
+    border-radius: 20px;
+    color: white;
+    font-weight: bold;
+    text-align: center;
+    animation: aparecer 0.5s ease;
+    border: 2px solid white;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+@keyframes aparecer {
+    0% { opacity: 0; transform: scale(0.8); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+/* ---------- MOCHI MODO DIOS (COMANDO: MOCHI) ---------- */
+.mochi-dios {
+    border: 4px solid gold !important;
+    box-shadow: 0 0 50px rgba(255, 215, 0, 0.8) !important;
+    animation: dios-flotar 1s infinite alternate !important;
+}
+
+@keyframes dios-flotar {
+    0% { transform: translateY(0px) scale(1); }
+    100% { transform: translateY(-20px) scale(1.1); }
+}
+
+/* ---------- SHIBA MODO DIOS (COMANDO: SHIBA) ---------- */
+.shiba-dios {
+    border: 5px solid gold !important;
+    box-shadow: 0 0 60px rgba(255, 215, 0, 0.9) !important;
+    animation: shiba-dios-flotar 1.2s infinite alternate !important;
+    filter: drop-shadow(0 0 15px gold);
+}
+
+@keyframes shiba-dios-flotar {
+    0% { transform: translateY(0px) scale(1.3) rotate(0deg); }
+    100% { transform: translateY(-15px) scale(1.4) rotate(5deg); }
+}
+
+/* ---------- MODO IMPERIO (COMANDO: IMPERIO) - CORREGIDO ---------- */
+/* 
+    AHORA SÍ: Tarjeta DORADA, Mochi DIOS, Shiba DIOS, todo ÉPICO
+    QUITÉ EL VERDE ASQUEROSO, TODO ES DORADO 💛
+*/
+
+body.modo-imperio {
+    background: linear-gradient(135deg, #1a1a2e, #16213e, #1e1a3a);
+    animation: fondo-imperio 10s infinite alternate;
+}
+
+@keyframes fondo-imperio {
+    0% { filter: hue-rotate(0deg) brightness(1); }
+    100% { filter: hue-rotate(15deg) brightness(1.1); }
+}
+
+/* TARJETA DORADA CON BRILLO ÉPICO */
+body.modo-imperio .tarjeta {
+    border: 3px solid gold;
+    box-shadow: 0 0 50px rgba(255, 215, 0, 0.5);
+    background: rgba(26, 26, 46, 0.95);
+}
+
+body.modo-imperio .nombre {
+    color: gold;
+    text-shadow: 0 0 15px rgba(255, 215, 0, 0.7);
+    font-size: 30px;
+}
+
+body.modo-imperio .cargo {
+    color: #ffd700;
+}
+
+body.modo-imperio .subtitulo,
+body.modo-imperio .herramientas-titulo {
+    color: #ffd700;
+}
+
+/* SKILLS DORADAS */
+body.modo-imperio .lista-herramientas li {
+    background: #2d2d44;
+    color: gold;
+    border: 1px solid gold;
+}
+
+body.modo-imperio .lista-herramientas li:hover {
+    background: gold;
+    color: #1a1a2e;
+}
+
+/* MOCHI-CHAN EN MODO IMPERIO - AUTOMÁTICAMENTE DIOSA */
+body.modo-imperio .mochi-flotante {
+    border: 4px solid gold !important;
+    box-shadow: 0 0 50px rgba(255, 215, 0, 0.8) !important;
+    animation: dios-flotar 1s infinite alternate !important;
+}
+
+/* SHIBA EN MODO IMPERIO - AUTOMÁTICAMENTE DIOS */
+body.modo-imperio .shiba-flotante {
+    border: 5px solid gold !important;
+    box-shadow: 0 0 60px rgba(255, 215, 0, 0.9) !important;
+    animation: shiba-dios-flotar 1.2s infinite alternate !important;
+    filter: drop-shadow(0 0 15px gold);
+}
+
+/* GLOBOS DE DIÁLOGO EN MODO IMPERIO */
+body.modo-imperio .mochi-globo {
+    background: #2d2d44;
+    border-color: gold;
+}
+
+body.modo-imperio #mochiTexto {
+    color: gold;
+}
+
+body.modo-imperio .mochi-globo::before {
+    border-color: transparent transparent #2d2d44 transparent;
+}
+
+body.modo-imperio .shiba-globo {
+    background: #2d2d44;
+    border-color: gold;
+}
+
+body.modo-imperio #shibaTexto {
+    color: gold;
+}
+
+body.modo-imperio .shiba-globo::before {
+    border-color: transparent transparent #2d2d44 transparent;
+}
+
+/* BOTONES EN MODO IMPERIO */
+body.modo-imperio #btnModo {
+    background: gold;
+    color: #1a1a2e;
+    border: 2px solid #1a1a2e;
+}
+
+body.modo-imperio .boton-contacto {
+    color: gold;
+    border-color: gold;
+}
+
+body.modo-imperio .boton-contacto:hover {
+    background: gold;
+    color: #1a1a2e;
+}
+
+/* ---------- MODO DESACTIVADO (COMANDO: SALIR) ---------- */
+/* Se maneja con JavaScript */
